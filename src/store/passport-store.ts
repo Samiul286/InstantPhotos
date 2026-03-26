@@ -19,6 +19,7 @@ export interface AdvancedSettings {
   spacing: number
   border: number
   backgroundColor: string // RGB color as "r,g,b" format
+  useAIEnhancement: boolean // Enable Cloudinary AI restoration
 }
 
 export interface UIState {

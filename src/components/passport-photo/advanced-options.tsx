@@ -185,6 +185,33 @@ export function AdvancedOptions() {
               />
             </div>
 
+            {/* AI Enhancement Toggle */}
+            <div className="space-y-3 p-4 border rounded-lg bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-950/20 dark:to-blue-950/20">
+              <div className="flex items-center justify-between">
+                <div className="space-y-1">
+                  <Label htmlFor="ai-enhancement" className="text-sm font-medium flex items-center gap-2">
+                    🤖 AI Image Enhancement
+                    <span className="text-xs bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full">
+                      Cloudinary
+                    </span>
+                  </Label>
+                  <p className="text-xs text-muted-foreground">
+                    Restore and sharpen images using Cloudinary's gen_restore AI
+                  </p>
+                </div>
+                <Switch
+                  id="ai-enhancement"
+                  checked={advancedSettings.useAIEnhancement}
+                  onCheckedChange={(checked) => updateAdvancedSettings({ useAIEnhancement: checked })}
+                />
+              </div>
+              {advancedSettings.useAIEnhancement && (
+                <p className="text-xs text-purple-600 dark:text-purple-400">
+                  ✓ Images will be enhanced with AI before processing
+                </p>
+              )}
+            </div>
+
             {/* Reset button */}
             <div className="flex justify-end">
               <Button variant="outline" size="sm" onClick={handleReset}>
